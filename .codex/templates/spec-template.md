@@ -1,6 +1,6 @@
 # {功能名称} Spec
 
-> 对应 Plan: `.codex/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-plan-v{版本}.md`
+> 对应 Plan: `{{magicDir}}/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-plan-v{版本}.md`
 
 ---
 

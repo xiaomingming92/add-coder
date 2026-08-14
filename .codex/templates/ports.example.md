@@ -1,4 +1,4 @@
-# 端口契约登记表（add-coder）
+# 端口契约登记表（{{projectName}}）
 
 > **定位**：本项目开发环境端口统一登记表，是项目本地端口分配的唯一事实源。
 > **维护**：新增容器/服务端口前必须先查本表；改端口后必须同步更新 `.env.development` 变量、`DATABASE_URL`/`SHADOW_DATABASE_URL`/`ATLAS_DEV_URL` 与本表三处。
@@ -14,8 +14,8 @@
 | 端口 | 服务 | 用途 | 状态 | 配置位置 |
 |:---:|------|------|:---:|---------|
 | 5432 | PostgreSQL 宿主库 | 宿主业务库（PG 标准端口，示例） | 🟡 示例 | 宿主自有配置 |
-| 5433 | PostgreSQL ADD 配套库 | add-coder 配套容器第一顺位：`add-coder-add-postgres`（宿主 5432 之后从 5433 起，示例） | 🟡 示例 | `.env.development` `ADD_DATABASE_URL` |
-| 5434 | PostgreSQL Atlas dev 库 | Atlas 常驻 dev 空库 `add-coder-add-dev`（可随时重置，示例） | 🟡 示例 | `.env.development` `ATLAS_DEV_URL` |
+| 5433 | PostgreSQL ADD 配套库 | add-coder 配套容器第一顺位：`{{projectName}}-add-postgres`（宿主 5432 之后从 5433 起，示例） | 🟡 示例 | `.env.development` `ADD_DATABASE_URL` |
+| 5434 | PostgreSQL Atlas dev 库 | Atlas 常驻 dev 空库 `{{projectName}}-add-dev`（可随时重置，示例） | 🟡 示例 | `.env.development` `ATLAS_DEV_URL` |
 | 3000 | Web dev server | 前端/服务开发端口（示例） | 🟡 示例 | `.env.development` `PORT` |
 
 > 表头为固定规范；行数据为**示例**，按项目实际情况增删改。
@@ -32,8 +32,8 @@
 
 | 容器 | 端口 | 归属 |
 |------|------|------|
-| `add-coder-add-postgres` | 5433 | 本项目 ADD 治理库（分库引导，示例） |
-| `add-coder-add-dev` | 5434 | 本项目 Atlas dev 空库（可随时重置，示例） |
+| `{{projectName}}-add-postgres` | 5433 | 本项目 ADD 治理库（分库引导，示例） |
+| `{{projectName}}-add-dev` | 5434 | 本项目 Atlas dev 空库（可随时重置，示例） |
 
 ### Created / Exited（历史容器，端口已释放）
 

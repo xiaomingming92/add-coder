@@ -1,6 +1,6 @@
 # {需求域名}-{核心内容}-plan-v{版本号}
 
-> **Plan/Spec 边界提醒**：Plan 回答"改什么、为什么改、改哪里"——写到让 Review 能判断方向对不对、有没有遗漏维度的程度（文件路径 + Task 验收标准 + 架构维度全覆盖）。**不要**在 Plan 中写完整 TS 类型定义、WHEN-THEN 场景、精确函数签名——那是 Spec 的职责。详见 [《ADD开发工作路径与文档协同规范》§8.1.1](/home/xmm/ai/add-coder/docs/knowledge/01-架构/《ADD开发工作路径与文档协同规范》.md)。
+> **Plan/Spec 边界提醒**：Plan 回答"改什么、为什么改、改哪里"——写到让 Review 能判断方向对不对、有没有遗漏维度的程度（文件路径 + Task 验收标准 + 架构维度全覆盖）。**不要**在 Plan 中写完整 TS 类型定义、WHEN-THEN 场景、精确函数签名——那是 Spec 的职责。详见 [《ADD开发工作路径与文档协同规范》§8.1.1]({{projectRoot}}/{{docsDir}}/knowledge/01-架构/《ADD开发工作路径与文档协同规范》.md)。
 
 ## PLAN 元信息
 
@@ -8,9 +8,9 @@
 - **启动时间**: {ISO 时间戳}
 - **主导 AI**: {AI 助手标识}
 - **关联文档**:
-  - ADD Route: `.codex/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-add-route-v{版本}.md`
-  - Handoff: `.codex/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-handoff-v{版本}.md`
-  - Review: `.codex/reviews/{需求域名}-review-v{版本}.md`
+  - ADD Route: `{{magicDir}}/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-add-route-v{版本}.md`
+  - Handoff: `{{magicDir}}/plans/{YYYY-MM}/{DD}/{需求域名}-{核心内容}-handoff-v{版本}.md`
+  - Review: `{{magicDir}}/reviews/{需求域名}-review-v{版本}.md`
 - **ADD-7 审计策略**:
 
 | 文件 | targetType | action | beforeState | afterState | 状态 |
@@ -99,7 +99,7 @@
 ## 四、实施 Task 概要
 
 > **Plan/Tasks 边界**：本文是概要表（Task # + 文件 + 说明 + 验收），供 HITL 审核和架构概览。
-> 详细子任务拆解 + 验证证据见 `.codex/specs/{name}/tasks.md`（含 Plan→Task 映射表）。
+> 详细子任务拆解 + 验证证据见 `{{magicDir}}/specs/{name}/tasks.md`（含 Plan→Task 映射表）。
 
 ```
 轮次 1: {轮次名称}
@@ -137,9 +137,9 @@
 
 | 文档 | 路径 |
 |------|------|
-| ADD Route | `.codex/plans/...` |
-| Handoff | `.codex/plans/...` |
-| Review | `.codex/reviews/...` |
-| Spec | `.codex/specs/{name}/spec.md` |
-| Tasks | `.codex/specs/{name}/tasks.md` |
-| Checklist | `.codex/specs/{name}/checklist.md` |
+| ADD Route | `{{magicDir}}/plans/...` |
+| Handoff | `{{magicDir}}/plans/...` |
+| Review | `{{magicDir}}/reviews/...` |
+| Spec | `{{magicDir}}/specs/{name}/spec.md` |
+| Tasks | `{{magicDir}}/specs/{name}/tasks.md` |
+| Checklist | `{{magicDir}}/specs/{name}/checklist.md` |

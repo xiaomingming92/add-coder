@@ -194,7 +194,7 @@ ORDER BY "createdAt" DESC;
 - grep 验证命令：
 
 ```bash
-grep -R "{关键字}" .codex/
+grep -R "{关键字}" {{magicDir}}/
 ```
 
 ### 4.9 后置确认
@@ -227,4 +227,4 @@ Handoff 文档中 **禁止出现** 以下硬编码值：
 | 类型 | 路径 |
 |------|------|
 | Handoff | 见本文第四部分 |
-| Review | `.codex/reviews/{name}-review-v{版本}.md` |
+| Review | `{{magicDir}}/reviews/{name}-review-v{版本}.md` |

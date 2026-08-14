@@ -1,7 +1,7 @@
 # ADD 开发工作路径与文档协同规范
 
 > ⚠️ **偏差声明**：
-> - 审计 API 使用 `agentAudit("PHASE", message, extra)`（event-based），需实现三通道输出（console + file + AuditLog 表）。add-coder 配套示例项目提供了审计日志器参考实现，见 `docs/add-coder/knowledge/02-规范/《ADD可审计开发范式案例参考》.md`。
+> - 审计 API 使用 `agentAudit("PHASE", message, extra)`（event-based），需实现三通道输出（console + file + AuditLog 表）。add-coder 配套示例项目提供了审计日志器参考实现，见 `docs/{{projectName}}/knowledge/02-规范/《ADD可审计开发范式案例参考》.md`。
 
 本文档定义了 ADD 范式下从需求到交付的完整工作流、目录结构、文件命名规范及各角色的文档协同方式。
 
@@ -21,10 +21,10 @@ ADD 不是"写代码时顺便打日志"，而是一套覆盖全开发周期的�
 │            │  🚪 0.6.5 HITL 方案审查：create_hitl → TONGYI/BOHUI（人审批 Plan+Review） │
 │            │  🚪 0.6.6 Review 结论回流至 Plan 与 Specs（强制卡位）               │
 │            │  🚪 0.7 原子闭包判定（Plan 级 + 轮次级）                           │
-│            │  产物：.codex/plans/{需求域名}-plan-v{n}.md                        │
-│            │        .codex/plans/{需求域名}-add-route-v{n}.md                   │
-│            │        .codex/reviews/{需求域名}-review-v{n}.md                    │
-│            │  阈值：check_dps（DPS ≥ 80 方可进入 Step 1）                        │
+│            │  产物：{{magicDir}}/plans/{需求域名}-plan-v{n}.md                        │
+│            │        {{magicDir}}/plans/{需求域名}-add-route-v{n}.md                   │
+│            │        {{magicDir}}/reviews/{需求域名}-review-v{n}.md                    │
+│            │  阈值：check_dps（DPS ≥ {{dpsPass}} 方可进入 Step 1）                        │
 ├────────────┼─────────────────────────────────────────────────────────────────┤
 │  Step 1    │  功能分析与审计阶段定义                                            │
 │  审计定义   │  分析业务阶段 → 扩展 AgentAuditPhase 联合类型 → 确认审计通道        │
@@ -42,8 +42,8 @@ ADD 不是"写代码时顺便打日志"，而是一套覆盖全开发周期的�
 ├────────────┼─────────────────────────────────────────────────────────────────┤
 │  Step 3.5  │  实现审查（ADD-10 意图与实现的语义鸿沟）                              │
 │  实现审查   │  运行 spec checklist [T] 项 → 跨项目联调检查                         │
-│            │  产物：.codex/reviews/{需求域名}-review-implementation-v{n}.md       │
-│            │        .codex/reviews/{需求域名}-review-runtime-v{n}.md              │
+│            │  产物：{{magicDir}}/reviews/{需求域名}-review-implementation-v{n}.md       │
+│            │        {{magicDir}}/reviews/{需求域名}-review-runtime-v{n}.md              │
 ├────────────┼─────────────────────────────────────────────────────────────────┤
 │  Step 4    │  审计数据验证                                                      │
 │  审计验证   │  运行功能 → 收集审计数据 → check_phase_symmetry → check_failure_path │
@@ -90,7 +90,7 @@ ADD 流程中有四个强制卡位，在任何情况下都不可跳过：
 | **每轮原子闭包** | 不是按文件数量拆分，而是按"可独立提交、验证、审计、恢复"的最小业务闭包拆分 |
 | **人类评审节点** | 每轮 spec 必须经过人类 review（spec-review.md），AI 不擅自越过评审进入代码实现 |
 | **三件套不可跳过** | spec.md + tasks.md + checklist.md 三者齐备才能开始写代码 |
-| **日志代理用户 ID** | 所有 `AuditLog` 写入及业务表 `createdBy`/`createdById` 字段统一使用项目日志代理用户 ID 函数（禁止硬编码 `"system"` 等字符串）。详见 `.codex/rules/project_rules.md` ADD-4 §日志代理用户 ID |
+| **日志代理用户 ID** | 所有 `AuditLog` 写入及业务表 `createdBy`/`createdById` 字段统一使用项目日志代理用户 ID 函数（禁止硬编码 `"system"` 等字符串）。详见 `{{magicDir}}/rules/project_rules.md` ADD-4 §日志代理用户 ID |
 | **四层审查** | 方案审查（ADD-9 方向验证）→ 实现审查（ADD-10 语义对齐）→ 运行时纠偏（ADD-11 证据持久化）→ 验收闭环（ADD-12 漂移校准），四道关卡覆盖全生命周期 |
 | **检查项 [T]/[R] 分拆** | checklist 中 [T] = 编译期可验证（AI 直接检查），[R] = 运行时验证（部署后确认，自动流转到 review-runtime.md）。[T] 全部通过时自动生成 review-runtime.md |
 | **跨对话接续** | 下一轮通过 `query_audit_logs` 恢复上游审计上下文，无需人类复述 |
@@ -124,14 +124,14 @@ ADD 不是万能范式。用错了阶段反而拖慢迭代速度。
 | 目录 | 内容 | 可见性 |
 |------|------|--------|
 | `docs/哲学理论/` | 哲学理论基础文章 | 公开 |
-| `docs/` | 项目文档（需求/架构/规范） | 公开 |
+| `{{docsDir}}/` | 项目文档（需求/架构/规范） | 公开 |
 | `TODO/` | 开源协作 TODO，与 docs/ 平级 | 公开 |
-| `.codex/plans/` | 需求方案 + 任务拆分 + 轮间交接手册 | 开发内部 |
-| `.codex/reviews/` | 方案评审 + 逐轮 spec 评审 | 开发内部 |
-| `.codex/specs/` | 每轮 spec + tasks + checklist（三件套） | 开发内部 |
-| `.codex/rules/` | 项目规则文件（权威约束） | 开发内部 |
-| `.codex/skills/` | SKILL 行为定义（AI 助手的标准行为模式） | 开发内部 |
-| `.codex/scripts/` | 工具脚本 + MCP 服务器 | 开发内部 |
+| `{{magicDir}}/plans/` | 需求方案 + 任务拆分 + 轮间交接手册 | 开发内部 |
+| `{{magicDir}}/reviews/` | 方案评审 + 逐轮 spec 评审 | 开发内部 |
+| `{{magicDir}}/specs/` | 每轮 spec + tasks + checklist（三件套） | 开发内部 |
+| `{{magicDir}}/rules/` | 项目规则文件（权威约束） | 开发内部 |
+| `{{magicDir}}/skills/` | SKILL 行为定义（AI 助手的标准行为模式） | 开发内部 |
+| `{{magicDir}}/scripts/` | 工具脚本 + MCP 服务器 | 开发内部 |
 
 ### 目录层级决策原则
 
@@ -139,12 +139,12 @@ ADD 不是万能范式。用错了阶段反而拖慢迭代速度。
 公开可见 = docs/  + TODO/
           ↑ 面向社区、贡献者、学术引用者
 
-开发内部 = .codex/
+开发内部 = {{magicDir}}/
           ↑ 面向 AI 助手 + 核心开发者（不影响外部用户克隆体验）
 ```
 
 - `TODO/` 与 `docs/` 平级而非嵌套在 `docs/` 下：TODO 是**行动清单**（"我们计划做什么"），docs 是**知识资产**（"我们做了什么、是什么"），语义不同不应混放
-- `plans/` + `reviews/` + `specs/` 三者都在 `.codex/` 下：它们是 ADD 开发流程的产物，面向 AI 和开发者，不属于公开文档
+- `plans/` + `reviews/` + `specs/` 三者都在 `{{magicDir}}/` 下：它们是 ADD 开发流程的产物，面向 AI 和开发者，不属于公开文档
 - `plans/` 下同时放 plan + add-route + handoff：三者属于"需求理解与任务拆分"这个完整的大阶段，放在同一个目录保证阶段内文件的连续性
 
 ---
@@ -169,19 +169,19 @@ ADD 不是万能范式。用错了阶段反而拖慢迭代速度。
 ### 命名示例
 
 ```
-add-coder-多轮对话能力专家链路优化统一状态管理-plan-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-7轮原子事务拆分-add-route-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-7轮原子事务交接-handoff-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-方案评审-review-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-round1-类型收敛-thinkingLevel路由-spec-review-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-round2-响应策略裁决-spec-review-v1.md
-add-coder-多轮对话能力专家链路优化统一状态管理-round3-专家注册分析上下文-spec-review-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-plan-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-7轮原子事务拆分-add-route-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-7轮原子事务交接-handoff-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-方案评审-review-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-round1-类型收敛-thinkingLevel路由-spec-review-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-round2-响应策略裁决-spec-review-v1.md
+{{projectName}}-多轮对话能力专家链路优化统一状态管理-round3-专家注册分析上下文-spec-review-v1.md
 ```
 
 ### 命名带来的好处
 
 1. **可追溯**：从文件名直接回答"什么需求、第几轮、什么工作、第几版本"
-2. **可聚合**：`ls add-coder-*` 一条命令捞出全部关联文件
+2. **可聚合**：`ls {{projectName}}-*` 一条命令捞出全部关联文件
 3. **可交接**：给下一个开发者/AI 的文件路径即包含完整上下文
 
 ---
@@ -192,44 +192,44 @@ add-coder-多轮对话能力专家链路优化统一状态管理-round3-专家�
 
 | 目录 | 对应的工作 |
 |------|-----------|
-| `add-coder-type-convergence-v1` | 第1轮：类型收敛 + thinkingLevel 路由 |
-| `add-coder-response-strategy-v1` | 第2轮：响应策略裁决 |
-| `add-coder-expert-registry-v1` | 第3轮：专家注册 + 分析上下文 |
-| `add-coder-pipeline-integration-v1` | 第4轮：管线集成 |
-| `add-coder-semantic-cache-v1` | 第5轮：语义缓存 |
-| `add-coder-evolution-loop-v1` | 第6轮：演化闭环 |
-| `add-coder-audit-pipeline-v1` | 第7轮：审计管线 |
+| `{{projectName}}-type-convergence-v1` | 第1轮：类型收敛 + thinkingLevel 路由 |
+| `{{projectName}}-response-strategy-v1` | 第2轮：响应策略裁决 |
+| `{{projectName}}-expert-registry-v1` | 第3轮：专家注册 + 分析上下文 |
+| `{{projectName}}-pipeline-integration-v1` | 第4轮：管线集成 |
+| `{{projectName}}-semantic-cache-v1` | 第5轮：语义缓存 |
+| `{{projectName}}-evolution-loop-v1` | 第6轮：演化闭环 |
+| `{{projectName}}-audit-pipeline-v1` | 第7轮：审计管线 |
 
 ---
 
 ## 五、工作流三大阶段与目录映射
 
 ```
-需求理解 + 任务拆分  →  .codex/plans/      （plan + add-route + handoff）
+需求理解 + 任务拆分  →  {{magicDir}}/plans/      （plan + add-route + handoff）
     │
     ↓
-评审                  →  .codex/reviews/    （plan-review + roundN-spec-review）
+评审                  →  {{magicDir}}/reviews/    （plan-review + roundN-spec-review）
     │
     ↓
-Spec 执行             →  .codex/specs/       （三件套：spec + tasks + checklist）
+Spec 执行             →  {{magicDir}}/specs/       （三件套：spec + tasks + checklist）
 ```
 
 每个阶段的产物只放在一个目录下，不在多个目录重复存放。
 
 ---
 
-## 六、实际案例：add-coder 7 轮原子事务
+## 六、实际案例：{{projectName}} 7 轮原子事务
 
 完整流程见：
 
 | 阶段 | 文件 | 说明 |
 |------|------|------|
-| 需求方案 | `.codex/plans/add-coder-多轮对话能力专家链路优化统一状态管理-plan-v1.md` | 总体设计 |
-| 拆分拓扑 | `.codex/plans/add-coder-多轮对话能力专家链路优化统一状态管理-7轮原子事务拆分-add-route-v1.md` | 7 轮依赖拓扑 |
-| 方案评审 | `.codex/reviews/add-coder-多轮对话能力专家链路优化统一状态管理-方案评审-review-v1.md` | 可行性验证 |
-| 交接手册 | `.codex/plans/add-coder-多轮对话能力专家链路优化统一状态管理-7轮原子事务交接-handoff-v1.md` | 轮间输入输出 |
-| 第1轮 spec | `.codex/specs/add-coder-type-convergence-v1/` | 类型收敛三件套 |
-| 第1轮评审 | `.codex/reviews/add-coder-多轮对话能力专家链路优化统一状态管理-round1-类型收敛-thinkingLevel路由-spec-review-v1.md` | spec 人工 review |
+| 需求方案 | `{{magicDir}}/plans/{{projectName}}-多轮对话能力专家链路优化统一状态管理-plan-v1.md` | 总体设计 |
+| 拆分拓扑 | `{{magicDir}}/plans/{{projectName}}-多轮对话能力专家链路优化统一状态管理-7轮原子事务拆分-add-route-v1.md` | 7 轮依赖拓扑 |
+| 方案评审 | `{{magicDir}}/reviews/{{projectName}}-多轮对话能力专家链路优化统一状态管理-方案评审-review-v1.md` | 可行性验证 |
+| 交接手册 | `{{magicDir}}/plans/{{projectName}}-多轮对话能力专家链路优化统一状态管理-7轮原子事务交接-handoff-v1.md` | 轮间输入输出 |
+| 第1轮 spec | `{{magicDir}}/specs/{{projectName}}-type-convergence-v1/` | 类型收敛三件套 |
+| 第1轮评审 | `{{magicDir}}/reviews/{{projectName}}-多轮对话能力专家链路优化统一状态管理-round1-类型收敛-thinkingLevel路由-spec-review-v1.md` | spec 人工 review |
 | ... | ... | 第2-7 轮同理 |
 
 ---
@@ -238,7 +238,7 @@ Spec 执行             →  .codex/specs/       （三件套：spec + tasks + c
 
 本文档内容同时体现在：
 
-- **`.codex/rules/project_rules.md`** 中的 ADD-8 规则（权威约束，AI 助手强制执行）
+- **`{{magicDir}}/rules/project_rules.md`** 中的 ADD-8 规则（权威约束，AI 助手强制执行）
 - **`README.md`** 中的三、ADD 编程范式章节（面向外部读者的简明版本）
 - **本文档**（面向开发者的完整版本，包含案例和决策说明）
 
@@ -276,7 +276,7 @@ Step 3 实现时发现缺口 → 临时补 → 敷衍 → 与 Plan 脱节
 | **类型定义** | 描述**接口形状的意图**："新增 GroundingStatus 类型，含 ready/documentCount/lastSyncedAt/indexHealth 四个字段" | 给出**完整类型定义**：`interface GroundingStatus { ready: boolean; ... }` |
 | **数据流** | 描述**方向和节点**："retrieval → grounding.ready() → collection 检索 / where 降级" | 给出**精确的控制流**：WHEN-THEN 场景、分支条件、审计点位置 |
 | **验收标准** | Phase 级别的**业务验收**："3 个 Expert collection 创建且文档数 ≥ 预期" | Task 级别的**可执行验证**：`expert_pest_risk.count() ≥ 5` |
-| **禁止项** | 架构级**设计约束**："禁止删除全局 add-coder collection" | 实现级**操作禁止**："禁止一次性迁移超过 3 个 Expert" |
+| **禁止项** | 架构级**设计约束**："禁止删除全局 {{projectName}} collection" | 实现级**操作禁止**："禁止一次性迁移超过 3 个 Expert" |
 
 **一句话边界**：
 
@@ -395,7 +395,7 @@ Step 8 收敛判断
 | `check_dps({ planKeyword })` | Step 0 末尾（进入 Step 1 前） | `"dps": { "enabled": true, "severity": "block", "threshold": 80 }` |
 | `check_rahs({ planKeyword })` | Step 4 末尾 + Step 8 收敛 | `"rahs": { "enabled": true, "severity": "block", "threshold": 90 }` |
 
-策略文件位于 `.codex/sync-policy.json`，重型 add-route 模板已内置对应的 §0.8 / §4.6 闸门段落。
+策略文件位于 `{{magicDir}}/sync-policy.json`，重型 add-route 模板已内置对应的 §0.8 / §4.6 闸门段落。
 
 ### 8.7 caijuehub 集中裁决层
 

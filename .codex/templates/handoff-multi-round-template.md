@@ -51,7 +51,7 @@
 ### 交接手册与 spec 的优先级
 
 - 本 handoff 是新对话的入口索引，负责说明Round位置、上下游依赖、文件边界、高风险误区、恢复关键词和审计闭环。
-- 具体实现细节以对应 `.codex/specs/{spec-name}/spec.md`、`tasks.md`、`checklist.md` 为准。
+- 具体实现细节以对应 `{{magicDir}}/specs/{spec-name}/spec.md`、`tasks.md`、`checklist.md` 为准。
 - 如果 handoff 摘要与 spec/tasks/checklist 存在颗粒度差异，以 spec/tasks/checklist 为准，不允许按 handoff 的简写自行简化实现。
 - 每轮完成后的 ADD-7 不只写入 `record_dev_operation`，还必须用 `query_audit_logs` 按 action/targetId/keyword 回查确认落库。
 
@@ -114,9 +114,9 @@ query_audit_logs({ keyword: "{ACTION_2}" })
 1. session-init SKILL（强制前置）
 2. query_audit_logs({})                                    → 查看最近所有操作
 3. query_audit_logs({ keyword: "{汇总关键词}" })            → 看本轮所有记录（应该返回 {N} 条）
-4. read ".codex/specs/{spec-name}/spec.md"
-5. read ".codex/specs/{spec-name}/tasks.md"
-6. read ".codex/specs/{spec-name}/checklist.md"
+4. read "{{magicDir}}/specs/{spec-name}/spec.md"
+5. read "{{magicDir}}/specs/{spec-name}/tasks.md"
+6. read "{{magicDir}}/specs/{spec-name}/checklist.md"
 ```
 
 Step 3 搜索 `"{汇总关键词}"` 可以一次性拉取全部本轮审计记录，是最快的一键恢复方式。
@@ -127,9 +127,9 @@ Step 3 搜索 `"{汇总关键词}"` 可以一次性拉取全部本轮审计记�
 
 ### spec 文件
 
-- `.codex/specs/{spec-name}/spec.md`
-- `.codex/specs/{spec-name}/tasks.md`
-- `.codex/specs/{spec-name}/checklist.md`
+- `{{magicDir}}/specs/{spec-name}/spec.md`
+- `{{magicDir}}/specs/{spec-name}/tasks.md`
+- `{{magicDir}}/specs/{spec-name}/checklist.md`
 
 ### 架构文档
 
@@ -258,9 +258,9 @@ query_audit_logs({ keyword: "{汇总关键词}" })
 
 1. 执行 session-init SKILL
 2. 执行 add-paradigm SKILL（含 Step 0 文档先行）
-3. 读本轮对应 .codex/specs/{spec-name}/spec.md（含其中的「文档先行三步闭环」章节，按 spec 的指示更新架构文档）
-4. 读本轮对应 .codex/specs/{spec-name}/tasks.md
-5. 读本轮对应 .codex/specs/{spec-name}/checklist.md
+3. 读本轮对应 {{magicDir}}/specs/{spec-name}/spec.md（含其中的「文档先行三步闭环」章节，按 spec 的指示更新架构文档）
+4. 读本轮对应 {{magicDir}}/specs/{spec-name}/tasks.md
+5. 读本轮对应 {{magicDir}}/specs/{spec-name}/checklist.md
 6. 按 tasks.md 顺序执行代码修改
 7. 每完成一个 Task：读 checklist.md → 逐项验证 → **附可验证证据** → 勾选
 8. 每完成一个文件修改：record_dev_operation 写入 ADD-7 审计
