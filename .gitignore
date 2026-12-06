@@ -50,3 +50,6 @@ scripts/crontab*
 .qoder/plans/
 .qoder/specs/
 .qoder/reviews/
+
+# Local port inventory (machine-specific; do not commit)
+docs/ports.md
